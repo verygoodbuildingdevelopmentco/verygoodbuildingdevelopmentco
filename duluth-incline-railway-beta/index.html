@@ -1,1 +1,2387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duluth Incline Railway — 1905 Dispatch &amp; Funicular Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DULUTH INCLINE RAILWAY (EST. 1891 • 1905 EDITION)
+       Victorian Gilded-Age Brass & Parchment Dispatch Ledger
+       ========================================================================== */
+    :root {
+      --parchment: #f5eedc;
+      --parchment-dark: #ebe0c7;
+      --parchment-deep: #dfd0b0;
+      --ink: #1e1915;
+      --ink-muted: #574b3f;
+      --brass: #b08d44;
+      --brass-bright: #d4af61;
+      --brass-dark: #7a5e24;
+      --burgundy: #7a2323;
+      --burgundy-light: #992e2e;
+      --pine: #234433;
+      --pine-light: #2f5c45;
+      --amber: #a85d19;
+      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-body: "Lora", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #26201a;
+      background-image: radial-gradient(circle at 50% 0%, #3a3026 0%, #1c1713 100%);
+      color: var(--ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* ORNATE VICTORIAN NEWSPAPER MASTHEAD */
+    header {
+      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+      border-bottom: 4px double var(--brass-dark);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      padding: 10px 16px;
+    }
+
+    .masthead-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .crest-seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      border: 2px solid var(--brass-bright);
+      box-shadow: inset 0 0 0 2px var(--burgundy), 0 2px 6px rgba(0,0,0,0.3);
+      color: var(--parchment);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .brand-titles h1 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .masthead-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shift-badge {
+      background: var(--parchment-deep);
+      border: 1px solid var(--brass);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* BUTTONS — BRASS, BURGUNDY & PARCHMENT */
+    button {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--brass-dark);
+      background: linear-gradient(180deg, #faf5e8 0%, #e5d6b5 100%);
+      color: var(--ink);
+      padding: 7px 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(30, 25, 21, 0.16);
+      transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    button:hover:not(:disabled) {
+      background: linear-gradient(180deg, #ffffff 0%, #eddcb8 100%);
+      border-color: var(--burgundy);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-brass {
+      background: linear-gradient(180deg, #dcb96b 0%, #b08d44 100%);
+      border-color: #694e1b;
+      color: #1a140e;
+    }
+
+    .btn-brass:hover:not(:disabled) {
+      background: linear-gradient(180deg, #e7c77c 0%, #be994d 100%);
+    }
+
+    .btn-burgundy {
+      background: linear-gradient(180deg, #912b2b 0%, #6b1d1d 100%);
+      border-color: #421010;
+      color: var(--parchment);
+    }
+
+    .btn-burgundy:hover:not(:disabled) {
+      background: linear-gradient(180deg, #a63333 0%, #7a2323 100%);
+    }
+
+    .btn-pine {
+      background: linear-gradient(180deg, #2d5742 0%, #1e3b2c 100%);
+      border-color: #13261c;
+      color: var(--parchment);
+    }
+
+    .btn-pine:hover:not(:disabled) {
+      background: linear-gradient(180deg, #366950 0%, #234433 100%);
+    }
+
+    /* MAIN LEDGER WORKSPACE */
+    .ledger-sheet {
+      max-width: 1280px;
+      width: 100%;
+      margin: 14px auto 22px;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 4 BRASS GAUGES BAR */
+    .gauges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 820px) {
+      .gauges-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .brass-gauge {
+      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+      border: 2px solid var(--brass);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 4px 10px rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gauge-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .gauge-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .gauge-val {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .gauge-meter {
+      height: 8px;
+      background: #cbb994;
+      border-radius: 4px;
+      border: 1px solid var(--brass-dark);
+      overflow: hidden;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--pine);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .gauge-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .mini-service-btn {
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      border-radius: 4px;
+    }
+
+    /* GILDED PICTURE FRAME FOR SCENIC CANVAS */
+    .gilded-frame {
+      position: relative;
+      background: #1c1815;
+      border: 5px solid var(--brass);
+      box-shadow:
+        inset 0 0 0 2px var(--brass-dark),
+        0 0 0 2px var(--brass-dark),
+        0 8px 24px rgba(0, 0, 0, 0.55);
+      border-radius: 10px;
+      height: 295px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .gilded-frame {
+        height: 345px;
+      }
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .weather-plaque {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(245, 238, 220, 0.93);
+      border: 1.5px solid var(--brass-dark);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .telegraph-ticker {
+      background: var(--parchment);
+      border: 1.5px solid var(--brass);
+      border-left: 6px solid var(--burgundy);
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .telegraph-ticker strong {
+      font-family: var(--font-display);
+      color: var(--burgundy);
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* 3-COLUMN DISPATCH & LOADING DECK */
+    .dispatch-deck {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 920px) {
+      .dispatch-deck {
+        grid-template-columns: 1fr 1.28fr 1fr;
+      }
+    }
+
+    .ledger-card {
+      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+      border: 2px solid var(--brass);
+      border-radius: 10px;
+      padding: 13px 14px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-header {
+      border-bottom: 1.5px solid var(--brass);
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-header h2 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .depot-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--parchment-deep);
+      border: 1px solid var(--brass);
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--ink-muted);
+    }
+
+    .manifest-summary {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px dashed var(--brass);
+      border-radius: 6px;
+      padding: 6px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .slot-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slot-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .slot-bar {
+      height: 11px;
+      background: #cbb994;
+      border-radius: 6px;
+      border: 1px solid var(--brass-dark);
+      overflow: hidden;
+    }
+
+    .slot-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy) 0%, #b53838 100%);
+      transition: width 0.2s ease;
+    }
+
+    .load-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .load-grid button {
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      font-size: 0.82rem;
+    }
+
+    .load-grid button small {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .btn-clear-car {
+      grid-column: span 2;
+      padding: 5px !important;
+      font-size: 0.75rem !important;
+      background: transparent;
+      border-style: dashed;
+      color: var(--ink-muted);
+    }
+
+    /* CENTER SCALE & THROTTLE */
+    .brass-scale-housing {
+      background: #231d18;
+      border: 2px solid var(--brass);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--parchment);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scale-readout {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #d8c8a8;
+    }
+
+    .scale-beam {
+      position: relative;
+      height: 20px;
+      background: #14100d;
+      border: 1px solid var(--brass-dark);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .scale-sweet-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34%;
+      width: 32%;
+      background: rgba(47, 92, 69, 0.45);
+      border-left: 1.5px dashed #76c893;
+      border-right: 1.5px dashed #76c893;
+    }
+
+    .scale-needle {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      width: 12px;
+      border-radius: 6px;
+      background: var(--brass-bright);
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px rgba(212, 175, 97, 0.9);
+      transition: left 0.25s ease, background 0.25s ease;
+    }
+
+    .scale-status {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .throttle-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .throttle-btn {
+      padding: 7px 6px;
+      font-size: 0.78rem;
+      text-align: center;
+      line-height: 1.25;
+      background: var(--parchment-deep);
+      opacity: 0.78;
+    }
+
+    .throttle-btn.selected {
+      opacity: 1;
+      background: linear-gradient(180deg, #fffdf7 0%, #ead8b3 100%);
+      border: 2px solid var(--burgundy);
+      box-shadow: inset 0 0 0 1px var(--brass);
+    }
+
+    .btn-dispatch-main {
+      width: 100%;
+      padding: 13px 12px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* MODALS — OREGON TRAIL DECISION CARDS & NEWSPAPER CLIPPINGS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 14, 11, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .victorian-modal {
+      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+      border: 4px double var(--brass-dark);
+      box-shadow: 0 0 0 3px var(--brass), 0 18px 45px rgba(0, 0, 0, 0.75);
+      border-radius: 10px;
+      max-width: 600px;
+      width: 100%;
+      padding: 22px 24px;
+      max-height: 92vh;
+      overflow-y: auto;
+      color: var(--ink);
+    }
+
+    .modal-kicker {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    .victorian-modal h2 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--ink);
+      border-bottom: 2px solid var(--brass);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .event-illustration {
+      background: #231d18;
+      border: 2px solid var(--brass);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+      color: var(--parchment);
+    }
+
+    .event-emoji-art {
+      font-size: 2.4rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 4px;
+    }
+
+    .event-caption {
+      font-size: 0.76rem;
+      font-style: italic;
+      color: #d8c8a8;
+    }
+
+    .event-narrative {
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .choice-card-btn {
+      text-align: left;
+      padding: 11px 13px;
+      background: #faf4e6;
+      border: 1.5px solid var(--brass-dark);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .choice-card-btn:hover:not(:disabled) {
+      background: #fffdf8;
+      border-color: var(--burgundy);
+      box-shadow: 0 3px 10px rgba(122, 35, 35, 0.2);
+    }
+
+    .choice-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .choice-tradeoff {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+
+    /* LEDGER & NEWSPAPER TABLES */
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.88rem;
+    }
+
+    .ledger-table td {
+      padding: 6px 4px;
+      border-bottom: 1px dashed var(--brass);
+    }
+
+    .ledger-table td:last-child {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .depot-shop-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .newspaper-clipping {
+      background: #f9f3e3;
+      border: 2px solid var(--ink);
+      padding: 14px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      margin: 10px 0 14px;
+      user-select: all;
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--pine);
+      border: 2px solid var(--brass-bright);
+      color: var(--parchment);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 200;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1905 NEWSPAPER & DISPATCH MASTHEAD -->
+  <header>
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="crest-seal">
+          <span>D.I.R.</span>
+          <span style="font-size: 0.58rem; color: #f3ca78;">1891</span>
+        </div>
+        <div class="brand-titles">
+          <h1>Duluth Incline Railway</h1>
+          <div class="brand-sub">7th Avenue West &amp; Highland Pavilion Line • Duluth, Minnesota</div>
+        </div>
+      </div>
+
+      <div class="masthead-controls">
+        <div class="shift-badge" id="hudShift">Day 1 • 08:00 AM</div>
+        <button id="btnMute" title="Toggle Brass Bell & Steam Audio">🔊 Bell &amp; Steam</button>
+        <button id="btnRules" title="Conductor's Rulebook">📖 Rulebook</button>
+        <button id="btnShare" class="btn-brass" title="Telegraph Dispatch Report">📰 Telegraph Dispatch (Share)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LEDGER WORKSPACE -->
+  <main class="ledger-sheet">
+
+    <!-- 4 BRASS GAUGES -->
+    <section class="gauges-grid" aria-label="Railway Gauges">
+      <div class="brass-gauge">
+        <div class="gauge-top">
+          <span class="gauge-title">💰 Treasury</span>
+          <span class="gauge-val" id="valCash">$120.00</span>
+        </div>
+        <div class="gauge-meter"><div class="gauge-fill" id="barCash" style="width: 60%; background: #234433;"></div></div>
+        <div class="gauge-sub">
+          <span>Daily Wages: $18.00</span>
+          <span id="valBest">Best: $120.00</span>
+        </div>
+      </div>
+
+      <div class="brass-gauge">
+        <div class="gauge-top">
+          <span class="gauge-title">🪨 Coal Reserve</span>
+          <span class="gauge-val" id="valCoal">100%</span>
+        </div>
+        <div class="gauge-meter"><div class="gauge-fill" id="barCoal" style="width: 100%;"></div></div>
+        <div class="gauge-sub">
+          <span>Powerhouse Boiler</span>
+          <button class="mini-service-btn" id="btnQuickCoal">+25% Coal ($8)</button>
+        </div>
+      </div>
+
+      <div class="brass-gauge">
+        <div class="gauge-top">
+          <span class="gauge-title">⛓️ Cable &amp; Brakes</span>
+          <span class="gauge-val" id="valCable">100%</span>
+        </div>
+        <div class="gauge-meter"><div class="gauge-fill" id="barCable" style="width: 100%;"></div></div>
+        <div class="gauge-sub">
+          <span>1½" Steel Rope</span>
+          <button class="mini-service-btn" id="btnQuickRepair">+25% Service ($10)</button>
+        </div>
+      </div>
+
+      <div class="brass-gauge">
+        <div class="gauge-top">
+          <span class="gauge-title">🏛️ Civic Reputation</span>
+          <span class="gauge-val" id="valRep">70%</span>
+        </div>
+        <div class="gauge-meter"><div class="gauge-fill" id="barRep" style="width: 70%; background: #b08d44;"></div></div>
+        <div class="gauge-sub">
+          <span id="repRankLabel">Trusted Operator</span>
+          <span id="valTrips">Trips: 0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GILDED FRAMED SCENIC HILLSIDE CANVAS -->
+    <div class="gilded-frame" id="canvasFrame">
+      <canvas id="inclineCanvas"></canvas>
+      <div class="weather-plaque" id="weatherPlaque">☀️ Crisp Lake Superior Sun</div>
+    </div>
+
+    <!-- LIVE TELEGRAPH DISPATCH TICKER -->
+    <div class="telegraph-ticker">
+      <div><strong>Dispatch Log:</strong> <span id="tickerText">Load passengers and freight at both stations, balance the brass scale, and ring the dispatch bell.</span></div>
+      <span id="haulStats" style="font-size: 0.78rem; color: var(--ink-muted); white-space: nowrap;">Hauled: 0 Pax • 0.0 Tons</span>
+    </div>
+
+    <!-- 3-COLUMN DISPATCH & LOADING DECK -->
+    <section class="dispatch-deck" aria-label="Station Loading and Dispatch Controls">
+
+      <!-- LEFT: HIGHLAND STATION (TOP) -->
+      <div class="ledger-card">
+        <div class="card-header">
+          <h2>▲ HIGHLAND STATION (Top)</h2>
+          <span class="depot-tag" id="topQueueTag">Waiting: 4 Pax, 2 Crates</span>
+        </div>
+
+        <div class="manifest-summary">
+          <div><strong>Platform Queue:</strong> <span id="topQueueDetail">4 Commuters • 2 Timber Crates ($11/ea)</span></div>
+          <div><strong>Aboard Top Car:</strong> <span id="topCarDetail">Empty (0 lbs)</span></div>
+        </div>
+
+        <div class="slot-bar-wrap">
+          <div class="slot-bar-labels">
+            <span>Pavilion Car Capacity</span>
+            <span id="topSlotLbl">0 / 12 Slots</span>
+          </div>
+          <div class="slot-bar"><div class="slot-fill" id="topSlotFill"></div></div>
+        </div>
+
+        <div class="load-grid">
+          <button id="btnTopPax">
+            + Passenger ($1.50)
+            <small>1 Slot • 150 lbs</small>
+          </button>
+          <button id="btnTopCrate">
+            + Freight ($11.00)
+            <small>3 Slots • 2,400 lbs</small>
+          </button>
+          <button id="btnTopClear" class="btn-clear-car">Disembark / Unload Top Car</button>
+        </div>
+      </div>
+
+      <!-- CENTER: COUNTERBALANCE SCALE, THROTTLE & DISPATCH BELL -->
+      <div class="ledger-card">
+        <div class="card-header">
+          <h2>⚖️ COUNTERBALANCE &amp; THROTTLE</h2>
+          <span class="depot-tag" id="estCostTag">Est. Coal: 6% • Wear: 3%</span>
+        </div>
+
+        <div class="brass-scale-housing">
+          <div class="scale-readout">
+            <span id="topLbsLbl">Top Car: 0 lbs</span>
+            <span id="botLbsLbl">Bottom Car: 0 lbs</span>
+          </div>
+          <div class="scale-beam">
+            <div class="scale-sweet-zone"></div>
+            <div class="scale-needle" id="scaleNeedle"></div>
+          </div>
+          <div class="scale-status" id="scaleStatus" style="color: #8ce99a;">
+            BALANCED — Counterweight Assists Climb!
+          </div>
+        </div>
+
+        <!-- THROTTLE PACE CHOICE -->
+        <div class="throttle-selector" role="group" aria-label="Throttle Pace">
+          <button id="btnPaceSteady" class="throttle-btn selected">
+            🐢 <strong>Steady 6 mph</strong><br />
+            <span style="font-size: 0.7rem; color: var(--ink-muted);">Safe • Low Coal &amp; Wear</span>
+          </button>
+          <button id="btnPaceBrisk" class="throttle-btn">
+            ⚡ <strong>Brisk 10 mph</strong><br />
+            <span style="font-size: 0.7rem; color: var(--ink-muted);">Fast • +Rep, High Strain</span>
+          </button>
+        </div>
+
+        <button id="btnDispatch" class="btn-pine btn-dispatch-main">🔔 Ring Dispatch Bell &amp; Depart</button>
+      </div>
+
+      <!-- RIGHT: 7TH AVE WEST DEPOT (BOTTOM) -->
+      <div class="ledger-card">
+        <div class="card-header">
+          <h2>▼ 7TH AVE DEPOT (Bottom)</h2>
+          <span class="depot-tag" id="botQueueTag">Waiting: 5 Pax, 1 Crate</span>
+        </div>
+
+        <div class="manifest-summary">
+          <div><strong>Platform Queue:</strong> <span id="botQueueDetail">5 Commuters • 1 Harbor Crate ($12/ea)</span></div>
+          <div><strong>Aboard Bottom Car:</strong> <span id="botCarDetail">Empty (0 lbs)</span></div>
+        </div>
+
+        <div class="slot-bar-wrap">
+          <div class="slot-bar-labels">
+            <span>Pavilion Car Capacity</span>
+            <span id="botSlotLbl">0 / 12 Slots</span>
+          </div>
+          <div class="slot-bar"><div class="slot-fill" id="botSlotFill"></div></div>
+        </div>
+
+        <div class="load-grid">
+          <button id="btnBotPax">
+            + Passenger ($1.50)
+            <small>1 Slot • 150 lbs</small>
+          </button>
+          <button id="btnBotCrate">
+            + Freight ($12.00)
+            <small>3 Slots • 2,400 lbs</small>
+          </button>
+          <button id="btnBotClear" class="btn-clear-car">Disembark / Unload Bottom Car</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- MODAL 1: OREGON TRAIL-STYLE NARRATIVE DECISION EVENT -->
+  <div class="modal-backdrop hidden" id="eventModal">
+    <div class="victorian-modal">
+      <div class="modal-kicker" id="eventKicker">DULUTH INCLINE DISPATCH BULLETIN</div>
+      <h2 id="eventTitle">Black Bear on the Trestle</h2>
+      <div class="event-illustration">
+        <div class="event-emoji-art" id="eventArt">🐻🌲🛤️</div>
+        <div class="event-caption" id="eventCaption">4th Street Cedar Trestle • Grade 18%</div>
+      </div>
+      <p class="event-narrative" id="eventNarrative"></p>
+      <div class="choices-list" id="eventChoices"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: OUTCOME RESOLUTION CARD -->
+  <div class="modal-backdrop hidden" id="outcomeModal">
+    <div class="victorian-modal">
+      <div class="modal-kicker">TELEGRAPH REPORT</div>
+      <h2 id="outcomeTitle">Dispatch Outcome</h2>
+      <p class="event-narrative" id="outcomeText" style="text-align: center;"></p>
+      <div class="event-illustration" style="padding: 9px;">
+        <div id="outcomeDelta" style="font-family: var(--font-mono); font-size: 0.88rem; color: #f3ca78;"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnContinueRun" class="btn-brass" style="padding: 10px 24px; font-size: 0.96rem;">Continue Operations</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: END-OF-DAY DULUTH HERALD LEDGER & DEPOT UPKEEP -->
+  <div class="modal-backdrop hidden" id="dayEndModal">
+    <div class="victorian-modal">
+      <div class="modal-kicker">THE DULUTH HERALD • EVENING EDITION</div>
+      <h2 id="dayEndTitle">End of Day 1 Ledger</h2>
+      <p style="font-size: 0.88rem; color: var(--ink-muted); text-align: center;" id="dayEndSubtitle">
+        The powerhouse boilers are banked for the night overlooking Lake Superior.
+      </p>
+      <table class="ledger-table" id="dayLedgerTable"></table>
+
+      <div class="depot-shop-row">
+        <button id="btnDayCoal" class="btn-brass">🪨 Fill Coal Bin ($14)</button>
+        <button id="btnDayCable" class="btn-brass">⛓️ Overhaul Cable ($16)</button>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btnNextDay" class="btn-pine" style="width: 100%; padding: 12px; font-size: 1rem;">
+          Begin Next Shift Morning →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CONDUCTOR'S 1905 RULEBOOK -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="victorian-modal">
+      <div class="modal-kicker">DULUTH INCLINE RAILWAY CO. • EST. 1891</div>
+      <h2>Superintendent's Operating Manual</h2>
+      <p class="event-narrative">
+        Welcome to the powerhouse at 7th Avenue West. Two red-and-gold pavilion cars share a single 1½-inch steel cable ascending Duluth's steep gabbro bluff to Highland Station.
+      </p>
+      <table class="ledger-table">
+        <tr>
+          <td><strong>⚖️ Counterbalance Physics</strong></td>
+          <td style="font-family: var(--font-body); font-weight: 400; text-align: left;">
+            Heavy freight (2,400 lbs) going down pulls heavy uphill loads nearly for free. Imbalanced runs burn extra <strong>Coal</strong> and strain the <strong>Cable</strong>.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>🧳 People vs. Freight</strong></td>
+          <td style="font-family: var(--font-body); font-weight: 400; text-align: left;">
+            <strong>Passengers</strong> (1 slot, $1.50) are impatient—leaving them behind lowers <strong>Civic Reputation</strong>. <strong>Crates</strong> (3 slots, $9–$14) are patient and heavy.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>🌲 Minnesota Hazards</strong></td>
+          <td style="font-family: var(--font-body); font-weight: 400; text-align: left;">
+            Watch for black bears, deer herds, Lake Superior sleet, and civic dilemmas. Your choices shape your reputation and treasury!
+          </td>
+        </tr>
+      </table>
+      <div class="modal-actions">
+        <button id="btnCloseRules" class="btn-pine" style="padding: 11px 28px; font-size: 1rem;">Take Command of the Line</button>
+        <button id="btnNewCareer" class="btn-burgundy">New Career (Reset)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: TELEGRAPH DISPATCH SOCIAL SHARE CLIPPING -->
+  <div class="modal-backdrop hidden" id="shareModal">
+    <div class="victorian-modal">
+      <div class="modal-kicker">WESTERN UNION TELEGRAPH • DULUTH, MINN.</div>
+      <h2>Official Dispatch Record</h2>
+      <p style="text-align: center; font-size: 0.85rem; color: var(--ink-muted);">
+        Copy or share your 1905 Duluth Incline Railway superintendent standing:
+      </p>
+      <div class="newspaper-clipping" id="shareClipping"></div>
+      <div class="modal-actions">
+        <button id="btnCopyShare" class="btn-brass">📋 Copy Dispatch</button>
+        <button id="btnNativeShare" class="btn-pine">📤 Share Record...</button>
+        <button id="btnCloseShare">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Dispatch copied to clipboard!</div>
+
+  <script>
+    /* ==========================================================================
+       DULUTH INCLINE RAILWAY (1905) — STRATEGIC ENGINE, EVENTS & CANVAS
+       ========================================================================== */
+    (function () {
+      "use strict";
+
+      const SAVE_KEY = "duluth_incline_1905_v1";
+
+      // --- WEB AUDIO BRASS BELL, STEAM HISS & CABLE CLICK-CLACK ---
+      const Sound = {
+        ctx: null,
+        muted: false,
+        init() {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+        },
+        playTone(freq, type, dur, vol = 0.11, endFreq = null) {
+          if (this.muted) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+            if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, this.ctx.currentTime + dur);
+            gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(this.ctx.currentTime + dur);
+          } catch (e) {}
+        },
+        brassBell() {
+          this.playTone(932, "sine", 0.55, 0.13);
+          setTimeout(() => this.playTone(1396, "sine", 0.45, 0.07), 65);
+        },
+        whistle() {
+          this.playTone(554, "triangle", 0.55, 0.14, 520);
+          setTimeout(() => this.playTone(415, "sawtooth", 0.55, 0.08, 395), 25);
+        },
+        coin() {
+          this.playTone(740, "sine", 0.11, 0.1);
+          setTimeout(() => this.playTone(1108, "sine", 0.24, 0.11), 85);
+        },
+        brake() {
+          this.playTone(145, "sawtooth", 0.35, 0.12, 65);
+        },
+        telegraph() {
+          this.playTone(620, "square", 0.08, 0.08);
+          setTimeout(() => this.playTone(620, "square", 0.14, 0.08), 120);
+        },
+        click() {
+          this.playTone(340, "triangle", 0.045, 0.05);
+        }
+      };
+
+      // --- WEATHER CONDITIONS ---
+      const WEATHERS = [
+        { id: "clear", label: "☀️ Crisp Lake Superior Sun", icy: false, fog: 0.0, precip: "none" },
+        { id: "fog", label: "🌫️ Thick Harbor Fog", icy: false, fog: 0.46, precip: "none" },
+        { id: "sleet", label: "🧊 Freezing Drizzle off Superior", icy: true, fog: 0.16, precip: "rain" },
+        { id: "snow", label: "❄️ Lake Superior Nor'easter Snow", icy: true, fog: 0.3, precip: "snow" }
+      ];
+
+      const CRATE_TYPES = [
+        { name: "Timber Crate", pay: 10 },
+        { name: "Iron Ore Samples", pay: 13 },
+        { name: "Harbor Provisions", pay: 11 },
+        { name: "Mesabi Foundry Parts", pay: 14 }
+      ];
+
+      // --- DEFAULT STATE ---
+      const defaultState = {
+        cash: 120.0,
+        bestCash: 120.0,
+        coal: 100,
+        cable: 100,
+        rep: 70,
+        day: 1,
+        hour: 8, // 08:00 AM -> 18:00 (6:00 PM) end of shift
+        trips: 0,
+        totalPax: 0,
+        totalTons: 0,
+        dayEarnings: 0,
+        dayExpenses: 0,
+        dayTrips: 0,
+        // Car A starts at Bottom (pos=0), Car B starts at Top (pos=1)
+        carA: { pos: 0, pax: 0, crates: [] },
+        carB: { pos: 1, pax: 0, crates: [] },
+        moving: false,
+        dir: 1, // 1: CarA climbs 0->1, CarB descends 1->0; -1: opposite
+        pace: "steady", // 'steady' (6 mph) | 'brisk' (10 mph)
+        weatherIdx: 0,
+        topQueue: { pax: 4, crates: [10, 11] },
+        botQueue: { pax: 5, crates: [12] },
+        eventTriggeredThisRun: false,
+        pausedForModal: false,
+        seenRules: false
+      };
+
+      let state = JSON.parse(JSON.stringify(defaultState));
+      let lastTs = 0;
+      let wheelAngle = 0;
+      let wavePhase = 0;
+      let chugTimer = 0;
+      let particles = [];
+      let canvasPopups = [];
+
+      // --- LOCALSTORAGE PERSISTENCE ---
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+            state.moving = false;
+            state.pausedForModal = false;
+            if (state.carA.pos < 0.5) {
+              state.carA.pos = 0;
+              state.carB.pos = 1;
+            } else {
+              state.carA.pos = 1;
+              state.carB.pos = 0;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function saveGame() {
+        try {
+          if (state.cash > state.bestCash) state.bestCash = Number(state.cash.toFixed(2));
+          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // --- WEIGHT & SLOT HELPERS ---
+      function getSlots(car) {
+        return car.pax * 1 + car.crates.length * 3;
+      }
+
+      function getWeightLbs(car) {
+        return car.pax * 150 + car.crates.length * 2400;
+      }
+
+      function getDockedCars() {
+        const aAtBot = state.carA.pos < 0.5;
+        return {
+          botCar: aAtBot ? state.carA : state.carB,
+          topCar: aAtBot ? state.carB : state.carA
+        };
+      }
+
+      function getRunProjection() {
+        const { topCar, botCar } = getDockedCars();
+        const upCar = state.moving ? (state.dir === 1 ? state.carA : state.carB) : botCar;
+        const downCar = state.moving ? (state.dir === 1 ? state.carB : state.carA) : topCar;
+
+        const upLbs = getWeightLbs(upCar);
+        const downLbs = getWeightLbs(downCar);
+        const diffLbs = upLbs - downLbs; // Positive means uphill is heavier
+        const absDiff = Math.abs(diffLbs);
+        const balanced = absDiff <= 2550;
+
+        // Coal burn & cable wear formulas
+        const paceCoal = state.pace === "brisk" ? 5 : 2;
+        const imbalanceCoal = balanced ? 2 : Math.min(16, 3 + Math.round((absDiff - 2550) / 750));
+        const coalBurn = paceCoal + imbalanceCoal;
+
+        const paceWear = state.pace === "brisk" ? 4 : 1;
+        const weatherWear = WEATHERS[state.weatherIdx].icy ? 2 : 0;
+        const imbalanceWear = balanced ? 1 : Math.min(10, 2 + Math.round((absDiff - 2550) / 1100));
+        const cableWear = paceWear + weatherWear + imbalanceWear;
+
+        return { upLbs, downLbs, diffLbs, absDiff, balanced, coalBurn, cableWear };
+      }
+
+      // --- LOADING & UNLOADING ---
+      function boardItem(station, kind) {
+        if (state.moving || state.pausedForModal) return;
+        const { topCar, botCar } = getDockedCars();
+        const car = station === "top" ? topCar : botCar;
+        const queue = station === "top" ? state.topQueue : state.botQueue;
+
+        if (kind === "pax") {
+          if (queue.pax <= 0 || getSlots(car) + 1 > 12) return;
+          queue.pax--;
+          car.pax++;
+        } else {
+          if (queue.crates.length <= 0 || getSlots(car) + 3 > 12) return;
+          const crateVal = queue.crates.shift();
+          car.crates.push(crateVal);
+        }
+        Sound.click();
+        updateUI();
+      }
+
+      function clearCar(station) {
+        if (state.moving || state.pausedForModal) return;
+        const { topCar, botCar } = getDockedCars();
+        const car = station === "top" ? topCar : botCar;
+        const queue = station === "top" ? state.topQueue : state.botQueue;
+        if (car.pax === 0 && car.crates.length === 0) return;
+
+        queue.pax += car.pax;
+        queue.crates.push(...car.crates);
+        car.pax = 0;
+        car.crates = [];
+        Sound.click();
+        updateUI();
+      }
+
+      // --- DISPATCH & EMERGENCY STOP ---
+      function handleDispatchClick() {
+        if (state.pausedForModal) return;
+
+        if (state.moving) {
+          // Emergency Stop
+          state.moving = false;
+          state.cable = Math.max(0, state.cable - 4);
+          Sound.brake();
+          setTicker("EMERGENCY BRAKE APPLIED! Cars halted mid-grade (-4% brake wear).");
+          updateUI();
+          return;
+        }
+
+        if (state.coal <= 2) {
+          setTicker("⚠️ Boiler coal exhausted! Purchase coal using the gauge button above before departing.");
+          return;
+        }
+
+        if (state.cable <= 5) {
+          setTicker("⚠️ Cable & brake condition critical! Service the cable above before departing.");
+          return;
+        }
+
+        // Check if starting fresh from a station
+        if (state.carA.pos <= 0.02 || state.carA.pos >= 0.98) {
+          state.dir = state.carA.pos <= 0.02 ? 1 : -1;
+          state.eventTriggeredThisRun = false;
+
+          // Impatient passenger penalty if leaving waiting commuters behind
+          const leftBehind = state.topQueue.pax + state.botQueue.pax;
+          if (leftBehind >= 4) {
+            const repLoss = Math.min(6, Math.floor(leftBehind / 3));
+            state.rep = Math.max(0, state.rep - repLoss);
+          }
+        }
+
+        state.moving = true;
+        Sound.brassBell();
+        const paceTxt = state.pace === "brisk" ? "Brisk 10 mph" : "Steady 6 mph";
+        setTicker(`🔔 Dispatch bell rung! Cars underway at ${paceTxt}.`);
+        updateUI();
+      }
+
+      // --- OREGON TRAIL-STYLE NARRATIVE EVENTS ---
+      const DECISION_EVENTS = [
+        {
+          id: "black_bear",
+          kicker: "WILDLIFE HAZARD • 4TH STREET TRESTLE",
+          title: "Black Bear on the Cedar Ties",
+          art: "🐻🌲🛤️",
+          caption: "A 400-lb Minnesota black bear lounges across the downhill rail.",
+          narrative:
+            "As the red pavilion cars pass 4th Street, your lookout spots a glossy 400-pound black bear sniffing axle grease right between the tracks. Passengers lean out the brass windows in excitement.",
+          choices: [
+            {
+              title: "A. Sound the brass steam whistle & creep slowly",
+              tradeoff: "Burns +5% Coal • High chance the bear ambles into the birches safely",
+              resolve() {
+                state.coal = Math.max(0, state.coal - 5);
+                Sound.whistle();
+                if (Math.random() < 0.85) {
+                  state.rep = Math.min(100, state.rep + 3);
+                  return {
+                    title: "Bear Retreats Into the Pines",
+                    text: "Two long blasts of your brass whistle echo off the gabbro cliffs. The bear grunts and lopes harmlessly into the brush.",
+                    delta: "-5% Coal • +3% Civic Reputation"
+                  };
+                } else {
+                  state.cable = Math.max(0, state.cable - 4);
+                  return {
+                    title: "Stubborn Bruin Delays the Line",
+                    text: "The bear refuses to budge for ten minutes, forcing extra boiler pressure and brake holding before it finally wanders off.",
+                    delta: "-5% Coal • -4% Cable & Brakes"
+                  };
+                }
+              }
+            },
+            {
+              title: "B. Throw hard-stop brakes & send brakeman with lantern",
+              tradeoff: "Wears -6% Brakes • Guaranteed safe, earns +6% Civic Reputation",
+              resolve() {
+                state.cable = Math.max(0, state.cable - 6);
+                state.rep = Math.min(100, state.rep + 6);
+                Sound.brake();
+                return {
+                  title: "Textbook Safety Commended",
+                  text: "Your brakeman waves a red oil lantern and escorts the bear off the trestle. The Duluth Herald praises your calm leadership.",
+                  delta: "-6% Cable & Brakes • +6% Civic Reputation"
+                };
+              }
+            },
+            {
+              title: "C. Keep full momentum & clang the foot-bell",
+              tradeoff: "No coal lost • Risky! Could clip the bear or jolt passengers",
+              resolve() {
+                Sound.brassBell();
+                if (Math.random() < 0.45) {
+                  state.rep = Math.min(100, state.rep + 2);
+                  return {
+                    title: "Narrow Escape!",
+                    text: "The bear bolts at the final second! Your schedule holds, though several ladies in the front parlor nearly faint.",
+                    delta: "Schedule Held • +2% Civic Reputation"
+                  };
+                } else {
+                  state.cash = Math.max(0, state.cash - 14);
+                  state.cable = Math.max(0, state.cable - 10);
+                  state.rep = Math.max(0, state.rep - 8);
+                  return {
+                    title: "Emergency Jolt & Cowcatcher Damage!",
+                    text: "You graze a timber buffer slamming the emergency lever at the last instant. Repairs and passenger refunds cost $14.00.",
+                    delta: "-$14.00 Treasury • -10% Cable • -8% Reputation"
+                  };
+                }
+              }
+            }
+          ]
+        },
+        {
+          id: "freezing_drizzle",
+          kicker: "LAKE SUPERIOR WEATHER SQUALL",
+          title: "Freezing Drizzle Glazing the Rails",
+          art: "🧊🌧️⛵",
+          caption: "A cold mist rolls off Lake Superior, coating the steel rails in glare ice.",
+          narrative:
+            "Halfway up the 18% incline, freezing drizzle turns the steel rails slick as glass. The guide wheels begin to chatter as the wind howls off the harbor.",
+          choices: [
+            {
+              title: "A. Drop heated sand boxes & shift to Steady 6 mph",
+              tradeoff: "Costs $4.00 for sand • Safe, steady arrival",
+              resolve() {
+                state.cash = Math.max(0, state.cash - 4);
+                state.dayExpenses += 4;
+                state.pace = "steady";
+                state.rep = Math.min(100, state.rep + 3);
+                return {
+                  title: "Grit & Steam Conquer the Ice",
+                  text: "Heated lake sand bites into the glazed steel rails. Both cars glide smoothly into their pavilions right on time.",
+                  delta: "-$4.00 Sand • Pace set to 6 mph • +3% Reputation"
+                };
+              }
+            },
+            {
+              title: "B. Press onward at current speed without sanding",
+              tradeoff: "Free • High risk of sliding past the station bumper!",
+              resolve() {
+                if (state.pace === "steady" && Math.random() < 0.55) {
+                  return {
+                    title: "Careful Hand-Braking Holds",
+                    text: "By feathering the brass brake wheel, your gripman brings the car to a halt inches from the wooden platform.",
+                    delta: "No Cost • Safe Arrival"
+                  };
+                } else {
+                  state.cable = Math.max(0, state.cable - 12);
+                  state.rep = Math.max(0, state.rep - 7);
+                  state.cash = Math.max(0, state.cash - 8);
+                  return {
+                    title: "Skidded Into Spring Bumpers!",
+                    text: "The car slides 15 feet past the mark, striking the spring buffers! Bumper adjustment costs $8.00.",
+                    delta: "-$8.00 Treasury • -12% Cable & Brakes • -7% Reputation"
+                  };
+                }
+              }
+            },
+            {
+              title: "C. Hold cars mid-slope until the squall passes",
+              tradeoff: "Protects equipment • Impatient commuters lose -6% Reputation",
+              resolve() {
+                state.rep = Math.max(0, state.rep - 6);
+                state.weatherIdx = 0; // Clears after waiting
+                return {
+                  title: "Weathered the Squall",
+                  text: "You lock the drum brakes for twenty minutes until sunlight breaks over Minnesota Point. Machinery is unharmed, though commuters grumble.",
+                  delta: "-6% Civic Reputation • Weather Cleared"
+                };
+              }
+            }
+          ]
+        },
+        {
+          id: "hospital_crate",
+          kicker: "CIVIC EMERGENCY DISPATCH",
+          title: "Urgent St. Luke's Hospital Supply Crate",
+          art: "🏥📦⚡",
+          caption: "Highland Medical Pavilion • Urgent Surgical Ether & Bandages",
+          narrative:
+            "A breathless messenger runs onto 7th Avenue Depot with a heavy crate of surgical ether and bandages bound for St. Luke's Hospital up the hill—but your downhill counterweight car is nearly empty!",
+          choices: [
+            {
+              title: "A. Stoke the furnace & haul it uphill unbalanced now",
+              tradeoff: "Burns -18% Coal & -6% Cable • Earns +$24.00 & +10% Reputation",
+              resolve() {
+                state.coal = Math.max(0, state.coal - 18);
+                state.cable = Math.max(0, state.cable - 6);
+                state.cash += 24;
+                state.dayEarnings += 24;
+                state.rep = Math.min(100, state.rep + 10);
+                Sound.coin();
+                return {
+                  title: "Life-Saving Run Commended by Mayor!",
+                  text: "Black smoke billows from the 7th Ave stack as the powerhouse hauls the heavy crate straight up the bluff. The hospital board rewards you $24.00.",
+                  delta: "+$24.00 Treasury • +10% Reputation • -18% Coal • -6% Cable"
+                };
+              }
+            },
+            {
+              title: "B. Delay 10 minutes to load granite ballast stones downhill",
+              tradeoff: "Balanced load (-4% Coal) • Earns +$14.00 & +4% Reputation",
+              resolve() {
+                state.coal = Math.max(0, state.coal - 4);
+                state.cash += 14;
+                state.dayEarnings += 14;
+                state.rep = Math.min(100, state.rep + 4);
+                Sound.coin();
+                return {
+                  title: "Smart Engineering",
+                  text: "Crewmen quickly roll granite cobbles onto the Highland car to balance the load. The supplies arrive safely with minimal strain.",
+                  delta: "+$14.00 Treasury • +4% Reputation • -4% Coal"
+                };
+              }
+            },
+            {
+              title: "C. Decline the heavy crate until freight hours",
+              tradeoff: "Saves all coal & cable • Costs -10% Civic Reputation",
+              resolve() {
+                state.rep = Math.max(0, state.rep - 10);
+                return {
+                  title: "Doctors Forced to Hire Horse Dray",
+                  text: "The messenger hires a slow horse team to wind up the muddy hill roads. Citizens criticize the railway's lack of civic spirit.",
+                  delta: "-10% Civic Reputation"
+                };
+              }
+            }
+          ]
+        },
+        {
+          id: "lumber_baron",
+          kicker: "GILDED AGE PROPOSITION",
+          title: "The Lumber Baron's Private Party",
+          art: "🎩💵🥂",
+          caption: "Highland Avenue • Wealthy Timber Magnate & Hunting Gear",
+          narrative:
+            "A prominent Duluth timber magnate steps onto the platform waving three $10 gold pieces. He demands you bump ten waiting dockworkers off the car so his private hunting party and hound crates can ride alone.",
+          choices: [
+            {
+              title: "A. Accept the baron's $30.00 gold & bump the workers",
+              tradeoff: "+$30.00 Treasury • -14% Civic Reputation",
+              resolve() {
+                state.cash += 30;
+                state.dayEarnings += 30;
+                state.rep = Math.max(0, state.rep - 14);
+                Sound.coin();
+                return {
+                  title: "Gold in the Safe, Boos on the Platform",
+                  text: "The magnate tips his silk top hat as the pavilion doors slide shut, leaving angry dockworkers shouting on the wooden steps.",
+                  delta: "+$30.00 Treasury • -14% Civic Reputation"
+                };
+              }
+            },
+            {
+              title: "B. Honor first-come, first-served public tickets",
+              tradeoff: "+$12.00 regular fares • +8% Civic Reputation",
+              resolve() {
+                state.cash += 12;
+                state.dayEarnings += 12;
+                state.rep = Math.min(100, state.rep + 8);
+                Sound.coin();
+                return {
+                  title: "A Railway for All of Duluth",
+                  text: "The workers cheer as they board in order. Even the lumber baron grudgingly respects your integrity and buys a regular ticket for the next car.",
+                  delta: "+$12.00 Treasury • +8% Civic Reputation"
+                };
+              }
+            },
+            {
+              title: "C. Squeeze everyone aboard over the safety limit",
+              tradeoff: "+$22.00 fares • Severe -12% Cable Strain!",
+              resolve() {
+                state.cash += 22;
+                state.dayEarnings += 22;
+                state.cable = Math.max(0, state.cable - 12);
+                Sound.coin();
+                return {
+                  title: "Groaning Timbers & Heavy Fares",
+                  text: "The pavilion springs sag under the extra weight and the steel haulage rope hums tight as a banjo string, but you pocket every fare.",
+                  delta: "+$22.00 Treasury • -12% Cable & Brakes"
+                };
+              }
+            }
+          ]
+        },
+        {
+          id: "deer_herd",
+          kicker: "DUSK ON THE BLUFF",
+          title: "White-Tailed Deer Herd at Mesaba Ave",
+          art: "🦌🦌🌅",
+          caption: "Golden sunset over St. Louis Bay as six deer cross the grade",
+          narrative:
+            "As twilight settles over Lake Superior, a herd of white-tailed deer freezes in the warm glow of your car's brass headlamp near the Mesaba Avenue crossing.",
+          choices: [
+            {
+              title: "A. Dim the brass headlamp & ring softly",
+              tradeoff: "Gentle pause (-2% Coal) • Passengers delighted (+5% Reputation)",
+              resolve() {
+                state.coal = Math.max(0, state.coal - 2);
+                state.rep = Math.min(100, state.rep + 5);
+                return {
+                  title: "A Magical Minnesota Evening",
+                  text: "Without the blinding glare, the deer bound gracefully up the hillside. Commuters applaud the unforgettable view.",
+                  delta: "-2% Coal • +5% Civic Reputation"
+                };
+              }
+            },
+            {
+              title: "B. Blast the steam whistle to scatter them",
+              tradeoff: "No delay • Startles nearby neighborhood (-2% Reputation)",
+              resolve() {
+                state.rep = Math.max(0, state.rep - 2);
+                Sound.whistle();
+                return {
+                  title: "Tracks Cleared Instantly",
+                  text: "The shrill whistle echoes across West Duluth, scattering the deer in seconds so you keep tight schedule.",
+                  delta: "On Schedule • -2% Civic Reputation"
+                };
+              }
+            }
+          ]
+        }
+      ];
+
+      function openDecisionEvent() {
+        const ev = DECISION_EVENTS[Math.floor(Math.random() * DECISION_EVENTS.length)];
+        state.moving = false;
+        state.pausedForModal = true;
+        Sound.telegraph();
+
+        document.getElementById("eventKicker").textContent = ev.kicker;
+        document.getElementById("eventTitle").textContent = ev.title;
+        document.getElementById("eventArt").textContent = ev.art;
+        document.getElementById("eventCaption").textContent = ev.caption;
+        document.getElementById("eventNarrative").textContent = ev.narrative;
+
+        const choicesBox = document.getElementById("eventChoices");
+        choicesBox.innerHTML = "";
+
+        ev.choices.forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.className = "choice-card-btn";
+          btn.innerHTML = `
+            <span class="choice-title">${choice.title}</span>
+            <span class="choice-tradeoff">${choice.tradeoff}</span>
+          `;
+          btn.addEventListener("click", () => {
+            const res = choice.resolve();
+            document.getElementById("eventModal").classList.add("hidden");
+            showOutcome(res.title, res.text, res.delta);
+            updateUI();
+          });
+          choicesBox.appendChild(btn);
+        });
+
+        document.getElementById("eventModal").classList.remove("hidden");
+        updateUI();
+      }
+
+      function showOutcome(title, text, delta) {
+        document.getElementById("outcomeTitle").textContent = title;
+        document.getElementById("outcomeText").textContent = text;
+        document.getElementById("outcomeDelta").textContent = delta;
+        document.getElementById("outcomeModal").classList.remove("hidden");
+      }
+
+      document.getElementById("btnContinueRun").addEventListener("click", () => {
+        document.getElementById("outcomeModal").classList.add("hidden");
+        state.pausedForModal = false;
+        state.moving = true;
+        Sound.brassBell();
+        updateUI();
+      });
+
+      // --- TRIP ARRIVAL & END-OF-DAY LEDGER ---
+      function completeTrip() {
+        state.moving = false;
+        if (state.dir === 1) {
+          state.carA.pos = 1;
+          state.carB.pos = 0;
+        } else {
+          state.carA.pos = 0;
+          state.carB.pos = 1;
+        }
+
+        const proj = getRunProjection();
+        const paxMoved = state.carA.pax + state.carB.pax;
+        const cratePays = [...state.carA.crates, ...state.carB.crates];
+        const crateCount = cratePays.length;
+
+        const paxRevenue = paxMoved * 1.5;
+        const crateRevenue = cratePays.reduce((a, b) => a + b, 0);
+        const balanceBonus = proj.balanced && paxMoved + crateCount > 0 ? 4.0 : 0;
+        const totalRevenue = paxRevenue + crateRevenue + balanceBonus;
+
+        state.cash += totalRevenue;
+        state.dayEarnings += totalRevenue;
+        state.coal = Math.max(0, state.coal - proj.coalBurn);
+        state.cable = Math.max(0, state.cable - proj.cableWear);
+
+        // Reputation reward for brisk or balanced service
+        if (paxMoved + crateCount > 0) {
+          const repGain = (state.pace === "brisk" ? 2 : 1) + (proj.balanced ? 1 : 0);
+          state.rep = Math.min(100, state.rep + repGain);
+        }
+
+        state.trips++;
+        state.dayTrips++;
+        state.totalPax += paxMoved;
+        state.totalTons = Number((state.totalTons + crateCount * 1.2).toFixed(1));
+
+        // Unload cars
+        state.carA.pax = 0;
+        state.carA.crates = [];
+        state.carB.pax = 0;
+        state.carB.crates = [];
+
+        Sound.brassBell();
+        if (totalRevenue > 0) Sound.coin();
+
+        const bonusNote = balanceBonus > 0 ? ` (includes +$${balanceBonus.toFixed(2)} Counterweight Bonus)` : "";
+        setTicker(
+          `Arrived! Collected $${totalRevenue.toFixed(2)}${bonusNote} • Burned ${proj.coalBurn}% Coal & ${proj.cableWear}% Cable Wear.`
+        );
+        canvasPopups.push({
+          text: totalRevenue > 0 ? `+$${totalRevenue.toFixed(2)} Fares Collected` : "Empty Run Completed",
+          color: totalRevenue > 0 ? "#8ce99a" : "#ffd43b",
+          y: 0.36,
+          life: 2.5
+        });
+
+        // Advance clock 1.5 hours per run
+        state.hour += 1.5;
+
+        // Refill waiting queues based on Civic Reputation
+        const repBonus = state.rep >= 75 ? 2 : state.rep >= 45 ? 1 : 0;
+        state.topQueue.pax = Math.min(9, state.topQueue.pax + 2 + repBonus + Math.floor(Math.random() * 2));
+        state.botQueue.pax = Math.min(9, state.botQueue.pax + 2 + repBonus + Math.floor(Math.random() * 2));
+        if (state.topQueue.crates.length < 3) {
+          state.topQueue.crates.push(CRATE_TYPES[Math.floor(Math.random() * CRATE_TYPES.length)].pay);
+        }
+        if (state.botQueue.crates.length < 3) {
+          state.botQueue.crates.push(CRATE_TYPES[Math.floor(Math.random() * CRATE_TYPES.length)].pay);
+        }
+
+        // Shift weather occasionally
+        if (Math.random() < 0.45) {
+          state.weatherIdx = (state.weatherIdx + 1) % WEATHERS.length;
+        }
+
+        saveGame();
+        updateUI();
+
+        // Check End of Shift (6:00 PM / 18:00)
+        if (state.hour >= 18.0) {
+          openDayEndLedger();
+        }
+      }
+
+      function openDayEndLedger() {
+        state.pausedForModal = true;
+        const wages = 18.0;
+        const civicSubsidy = state.rep >= 80 ? 10.0 : 0.0;
+        const netDay = state.dayEarnings + civicSubsidy - state.dayExpenses - wages;
+        state.cash = Math.max(0, state.cash + civicSubsidy - wages);
+        saveGame();
+
+        document.getElementById("dayEndTitle").textContent = `End of Day ${state.day} Ledger`;
+        document.getElementById("dayLedgerTable").innerHTML = `
+          <tr><td>Runs Completed Today</td><td>${state.dayTrips} Runs</td></tr>
+          <tr><td>Passenger &amp; Freight Receipts</td><td style="color:#234433;">+$${state.dayEarnings.toFixed(2)}</td></tr>
+          <tr><td>Civic Excellence Subsidy (${state.rep}% Rep)</td><td style="color:#234433;">+$${civicSubsidy.toFixed(2)}</td></tr>
+          <tr><td>Sand &amp; Operating Expenses</td><td style="color:#7a2323;">-$${state.dayExpenses.toFixed(2)}</td></tr>
+          <tr><td>Gripman, Brakeman &amp; Stoker Wages</td><td style="color:#7a2323;">-$${wages.toFixed(2)}</td></tr>
+          <tr><td><strong>Net Shift Balance</strong></td><td><strong>${netDay >= 0 ? "+" : "-"}$${Math.abs(netDay).toFixed(2)}</strong></td></tr>
+          <tr><td><strong>Treasury Cash on Hand</strong></td><td><strong>$${state.cash.toFixed(2)}</strong></td></tr>
+        `;
+
+        document.getElementById("btnDayCoal").disabled = state.cash < 14 || state.coal >= 100;
+        document.getElementById("btnDayCable").disabled = state.cash < 16 || state.cable >= 100;
+        document.getElementById("dayEndModal").classList.remove("hidden");
+        updateUI();
+      }
+
+      // --- DEPOT QUICK SERVICE & DAY-END SHOP ---
+      document.getElementById("btnQuickCoal").addEventListener("click", () => {
+        if (state.cash < 8 || state.coal >= 100) return;
+        state.cash -= 8;
+        state.dayExpenses += 8;
+        state.coal = Math.min(100, state.coal + 25);
+        Sound.coin();
+        setTicker("Stokers loaded fresh Youghiogheny steam coal (+25% Coal Reserve).");
+        saveGame();
+        updateUI();
+      });
+
+      document.getElementById("btnQuickRepair").addEventListener("click", () => {
+        if (state.cash < 10 || state.cable >= 100) return;
+        state.cash -= 10;
+        state.dayExpenses += 10;
+        state.cable = Math.min(100, state.cable + 25);
+        Sound.coin();
+        setTicker("Machinists greased sheaves and tightened brake shoes (+25% Cable & Brakes).");
+        saveGame();
+        updateUI();
+      });
+
+      document.getElementById("btnDayCoal").addEventListener("click", () => {
+        if (state.cash < 14 || state.coal >= 100) return;
+        state.cash -= 14;
+        state.coal = 100;
+        Sound.coin();
+        openDayEndLedger();
+      });
+
+      document.getElementById("btnDayCable").addEventListener("click", () => {
+        if (state.cash < 16 || state.cable >= 100) return;
+        state.cash -= 16;
+        state.cable = 100;
+        Sound.coin();
+        openDayEndLedger();
+      });
+
+      document.getElementById("btnNextDay").addEventListener("click", () => {
+        document.getElementById("dayEndModal").classList.add("hidden");
+        state.day++;
+        state.hour = 8;
+        state.dayEarnings = 0;
+        state.dayExpenses = 0;
+        state.dayTrips = 0;
+        state.pausedForModal = false;
+        // Bailout loan if treasury hit $0 so player is never soft-locked
+        if (state.cash < 10) {
+          state.cash += 35;
+          setTicker(`Day ${state.day} begins! City Council advanced $35.00 emergency operating credit.`);
+        } else {
+          setTicker(`Day ${state.day} morning shift begins! Boilers are at full steam.`);
+        }
+        Sound.brassBell();
+        saveGame();
+        updateUI();
+      });
+
+      // --- SIMULATION TICK ---
+      function stepSim(dt) {
+        wavePhase += dt * 1.4;
+
+        if (state.moving && !state.pausedForModal) {
+          wheelAngle += dt * (state.pace === "brisk" ? 4.2 : 2.3) * state.dir;
+
+          // Trigger an Oregon Trail narrative event mid-hill on ~55% of runs
+          if (
+            !state.eventTriggeredThisRun &&
+            state.carA.pos > 0.36 &&
+            state.carA.pos < 0.64 &&
+            Math.random() < dt * 0.45
+          ) {
+            state.eventTriggeredThisRun = true;
+            openDecisionEvent();
+            return;
+          }
+
+          const baseRate = state.pace === "brisk" ? 0.115 : 0.072; // ~8.7s vs ~14s per run
+          state.carA.pos = Math.max(0, Math.min(1, state.carA.pos + baseRate * dt * state.dir));
+          state.carB.pos = 1 - state.carA.pos;
+
+          chugTimer -= dt * (state.pace === "brisk" ? 1.5 : 1.0);
+          if (chugTimer <= 0) {
+            chugTimer = 0.85;
+            Sound.playTone(110, "triangle", 0.03, 0.02);
+          }
+
+          if ((state.dir === 1 && state.carA.pos >= 1) || (state.dir === -1 && state.carA.pos <= 0)) {
+            completeTrip();
+          }
+        }
+
+        canvasPopups.forEach((p) => {
+          p.y -= dt * 0.05;
+          p.life -= dt;
+        });
+        canvasPopups = canvasPopups.filter((p) => p.life > 0);
+      }
+
+      // --- SCENIC 1905 DULUTH HILLSIDE & HARBOR CANVAS ---
+      const canvas = document.getElementById("inclineCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const frame = document.getElementById("canvasFrame");
+        const rect = frame.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resizeCanvas);
+
+      function initWeatherParticles() {
+        particles = [];
+        for (let i = 0; i < 80; i++) {
+          particles.push({
+            x: Math.random(),
+            y: Math.random(),
+            spd: 0.2 + Math.random() * 0.3,
+            size: 1.5 + Math.random() * 2
+          });
+        }
+      }
+
+      function renderScene(dt) {
+        const w = canvas.width / (window.devicePixelRatio || 1);
+        const h = canvas.height / (window.devicePixelRatio || 1);
+        ctx.clearRect(0, 0, w, h);
+
+        const weather = WEATHERS[state.weatherIdx];
+
+        // 1. Vintage Gilded Sky
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.74);
+        sky.addColorStop(0, "#1c364d");
+        sky.addColorStop(0.65, "#4b7494");
+        sky.addColorStop(1, "#c8b38a");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Lake Superior & Duluth Harbor
+        const lakeY = h * 0.69;
+        const lake = ctx.createLinearGradient(0, lakeY, 0, h);
+        lake.addColorStop(0, "#1f4e73");
+        lake.addColorStop(1, "#0f273b");
+        ctx.fillStyle = lake;
+        ctx.fillRect(0, lakeY, w, h - lakeY);
+
+        // Animated ripples
+        ctx.fillStyle = "rgba(245, 238, 220, 0.16)";
+        for (let i = 0; i < 8; i++) {
+          const rx = w * (0.45 + i * 0.065) + Math.sin(wavePhase + i * 1.1) * 9;
+          const ry = lakeY + 10 + i * 11;
+          ctx.fillRect(rx, ry, 34, 1.8);
+        }
+
+        // 1905 Aerial Transfer Bridge & Great Lakes Steamship on Harbor
+        const bridgeX = w * 0.84;
+        ctx.strokeStyle = "rgba(212, 175, 97, 0.7)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bridgeX, lakeY - 28, 7, 28);
+        ctx.strokeRect(bridgeX + 44, lakeY - 28, 7, 28);
+        ctx.beginPath();
+        ctx.moveTo(bridgeX, lakeY - 28);
+        ctx.lineTo(bridgeX + 51, lakeY - 28);
+        ctx.stroke();
+
+        // Steamship silhouette
+        const shipX = w * 0.62 + Math.sin(wavePhase * 0.3) * 14;
+        ctx.fillStyle = "#1a1715";
+        ctx.fillRect(shipX, lakeY - 6, 34, 6);
+        ctx.fillStyle = "#7a2323";
+        ctx.fillRect(shipX + 10, lakeY - 12, 5, 6);
+
+        // 3. Steep Gabbro Bluff
+        const topX = w * 0.15;
+        const topY = h * 0.24;
+        const botX = w * 0.82;
+        const botY = h * 0.84;
+
+        ctx.beginPath();
+        ctx.moveTo(0, topY - 8);
+        ctx.lineTo(topX + 16, topY);
+        ctx.lineTo(botX, botY);
+        ctx.lineTo(w, botY + 12);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fillStyle = weather.id === "snow" ? "#d8d2c5" : "#283d30";
+        ctx.fill();
+
+        // White Birch & Northern Pine silhouettes
+        [0.06, 0.24, 0.44, 0.63, 0.79].forEach((f, idx) => {
+          const tx = topX + (botX - topX) * f - 15;
+          const ty = topY + (botY - topY) * f + 22 + (idx % 2) * 9;
+          ctx.fillStyle = weather.id === "snow" ? "#ebe5d8" : "#18291f";
+          ctx.beginPath();
+          ctx.moveTo(tx, ty - 22);
+          ctx.lineTo(tx - 9, ty);
+          ctx.lineTo(tx + 9, ty);
+          ctx.closePath();
+          ctx.fill();
+          // Birch trunk
+          ctx.fillStyle = "#f5eedc";
+          ctx.fillRect(tx + 11, ty - 16, 2.5, 16);
+        });
+
+        // 4. Heavy Timber Trestle & Steel Rails
+        ctx.strokeStyle = weather.icy ? "#a5d8ff" : "#8c8275";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(topX, topY);
+        ctx.lineTo(botX, botY);
+        ctx.stroke();
+
+        // Trestle bents
+        ctx.strokeStyle = "rgba(30, 25, 21, 0.8)";
+        ctx.lineWidth = 2;
+        for (let i = 1; i <= 14; i++) {
+          const f = i / 15;
+          const rx = topX + (botX - topX) * f;
+          const ry = topY + (botY - topY) * f;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx, ry + 15);
+          ctx.stroke();
+        }
+
+        // Brass Haulage Cable
+        ctx.strokeStyle = "#d4af61";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(topX, topY - 4);
+        ctx.lineTo(botX, botY - 4);
+        ctx.stroke();
+
+        // 5. Highland Station (Top) & 7th Ave Powerhouse Depot (Bottom)
+        // Top Pavilion
+        ctx.fillStyle = "#6e3226";
+        ctx.fillRect(topX - 46, topY - 27, 48, 27);
+        ctx.fillStyle = "#b08d44";
+        ctx.beginPath();
+        ctx.moveTo(topX - 50, topY - 27);
+        ctx.lineTo(topX - 22, topY - 42);
+        ctx.lineTo(topX + 6, topY - 27);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#f5eedc";
+        ctx.font = "bold 11px Georgia, serif";
+        ctx.textAlign = "left";
+        ctx.fillText("HIGHLAND PAVILION", Math.max(8, topX - 48), topY - 47);
+        drawStationQueue(Math.max(10, topX - 48), topY + 14, state.topQueue.pax, state.topQueue.crates.length);
+
+        // Bottom Depot & Rotating Bull-Wheel
+        ctx.fillStyle = "#5c291e";
+        ctx.fillRect(botX - 4, botY - 30, 56, 30);
+        ctx.fillStyle = "#26201a";
+        ctx.fillRect(botX + 40, botY - 54, 8, 26); // Smokestack
+
+        // Rotating Brass Cable Sheave Wheel on Powerhouse
+        ctx.save();
+        ctx.translate(botX + 14, botY - 15);
+        ctx.rotate(wheelAngle);
+        ctx.strokeStyle = "#d4af61";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 9, 0, Math.PI * 2);
+        ctx.moveTo(-9, 0);
+        ctx.lineTo(9, 0);
+        ctx.moveTo(0, -9);
+        ctx.lineTo(0, 9);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = "#f5eedc";
+        ctx.font = "bold 11px Georgia, serif";
+        ctx.textAlign = "right";
+        ctx.fillText("7TH AVE DEPOT", Math.min(w - 8, botX + 54), botY - 58);
+        drawStationQueue(Math.min(w - 115, botX - 45), botY + 14, state.botQueue.pax, state.botQueue.crates.length);
+
+        // 6. Ornate Red-and-Gold Pavilion Funicular Cars
+        function drawPavilionCar(car, name, roofColor, laneDir) {
+          const t = 1 - car.pos; // 0 = Top, 1 = Bottom
+          const cx = topX + (botX - topX) * t;
+          const cy = topY + (botY - topY) * t;
+          const passingLoop = Math.sin(car.pos * Math.PI) * laneDir * 11;
+
+          ctx.save();
+          ctx.translate(cx, cy + passingLoop - 10);
+
+          // Leveler undercarriage
+          ctx.fillStyle = "#1e1915";
+          ctx.beginPath();
+          ctx.moveTo(-18, 10);
+          ctx.lineTo(18, 10);
+          ctx.lineTo(18, 1);
+          ctx.closePath();
+          ctx.fill();
+
+          // Red & Gold Body
+          ctx.fillStyle = "#7a2323";
+          ctx.strokeStyle = "#d4af61";
+          ctx.lineWidth = 1.8;
+          ctx.fillRect(-19, -14, 38, 16);
+          ctx.strokeRect(-19, -14, 38, 16);
+
+          // Clerestory Roof
+          ctx.fillStyle = roofColor;
+          ctx.fillRect(-21, -17, 42, 3.5);
+
+          // Arched Brass Windows
+          ctx.fillStyle = "#ffe8a3";
+          ctx.fillRect(-14, -10, 6, 7);
+          ctx.fillRect(-3, -10, 6, 7);
+          ctx.fillRect(8, -10, 6, 7);
+
+          // Nameplate
+          ctx.fillStyle = "#f5eedc";
+          ctx.font = "bold 9.5px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillText(name, 0, -21);
+
+          ctx.restore();
+        }
+
+        drawPavilionCar(state.carA, "CAR I", "#2b2118", -1);
+        drawPavilionCar(state.carB, "CAR II", "#3b2c20", 1);
+
+        // 7. Weather Effects
+        if (weather.precip !== "none") {
+          ctx.fillStyle = weather.precip === "snow" ? "rgba(245, 238, 220, 0.85)" : "rgba(186, 224, 255, 0.65)";
+          particles.forEach((p) => {
+            p.y += p.spd * dt * (weather.precip === "rain" ? 2.4 : 0.7);
+            p.x -= p.spd * dt * 0.22;
+            if (p.y > 1) p.y = 0;
+            if (p.x < 0) p.x = 1;
+            ctx.beginPath();
+            if (weather.precip === "snow") {
+              ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(p.x * w, p.y * h, 1.5, 8);
+            }
+          });
+        }
+
+        if (weather.fog > 0) {
+          ctx.fillStyle = `rgba(225, 220, 208, ${weather.fog * 0.48})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // 8. Canvas Popups
+        canvasPopups.forEach((p) => {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, p.life);
+          ctx.fillStyle = p.color;
+          ctx.font = "bold 16px Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.shadowColor = "rgba(0,0,0,0.9)";
+          ctx.shadowBlur = 6;
+          ctx.fillText(p.text, w * 0.5, h * p.y);
+          ctx.restore();
+        });
+      }
+
+      function drawStationQueue(startX, startY, paxCount, crateCount) {
+        let x = startX;
+        for (let i = 0; i < Math.min(paxCount, 8); i++) {
+          ctx.fillStyle = "#f5eedc";
+          ctx.beginPath();
+          ctx.arc(x + 3, startY - 7, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(x + 1, startY - 4, 4, 6);
+          x += 8;
+        }
+        x += 4;
+        for (let c = 0; c < Math.min(crateCount, 3); c++) {
+          ctx.fillStyle = "#d4af61";
+          ctx.strokeStyle = "#4a3512";
+          ctx.lineWidth = 1;
+          ctx.fillRect(x, startY - 6, 8, 8);
+          ctx.strokeRect(x, startY - 6, 8, 8);
+          x += 11;
+        }
+      }
+
+      // --- UI UPDATES ---
+      function setTicker(msg) {
+        document.getElementById("tickerText").textContent = msg;
+      }
+
+      function getRankTitle() {
+        if (state.bestCash >= 350 && state.rep >= 85) return "Master Incline Superintendent";
+        if (state.bestCash >= 220) return "Senior Division Dispatcher";
+        if (state.trips >= 5) return "Licensed Gripman & Chief";
+        return "Apprentice Superintendent";
+      }
+
+      function updateUI() {
+        // Shift Clock
+        const wholeHr = Math.floor(state.hour);
+        const mins = state.hour % 1 >= 0.5 ? "30" : "00";
+        const ampm = wholeHr >= 12 ? "PM" : "AM";
+        const dispHr = wholeHr > 12 ? wholeHr - 12 : wholeHr;
+        document.getElementById("hudShift").textContent = `Day ${state.day} • ${String(dispHr).padStart(2, "0")}:${mins} ${ampm}`;
+
+        // 4 Brass Gauges
+        document.getElementById("valCash").textContent = `$${state.cash.toFixed(2)}`;
+        document.getElementById("valBest").textContent = `Best: $${state.bestCash.toFixed(2)}`;
+        document.getElementById("barCash").style.width = `${Math.min(100, (state.cash / 250) * 100)}%`;
+
+        document.getElementById("valCoal").textContent = `${state.coal}%`;
+        const barCoal = document.getElementById("barCoal");
+        barCoal.style.width = `${state.coal}%`;
+        barCoal.style.background = state.coal <= 25 ? "#7a2323" : "#234433";
+        document.getElementById("btnQuickCoal").disabled = state.cash < 8 || state.coal >= 100 || state.moving;
+
+        document.getElementById("valCable").textContent = `${state.cable}%`;
+        const barCable = document.getElementById("barCable");
+        barCable.style.width = `${state.cable}%`;
+        barCable.style.background = state.cable <= 30 ? "#7a2323" : "#234433";
+        document.getElementById("btnQuickRepair").disabled = state.cash < 10 || state.cable >= 100 || state.moving;
+
+        document.getElementById("valRep").textContent = `${state.rep}%`;
+        document.getElementById("barRep").style.width = `${state.rep}%`;
+        document.getElementById("repRankLabel").textContent = getRankTitle();
+        document.getElementById("valTrips").textContent = `Trips: ${state.trips}`;
+        document.getElementById("haulStats").textContent = `Hauled: ${state.totalPax} Pax • ${state.totalTons.toFixed(1)} Tons`;
+
+        // Weather Plaque
+        document.getElementById("weatherPlaque").textContent = WEATHERS[state.weatherIdx].label;
+
+        // Station Cards
+        const { topCar, botCar } = getDockedCars();
+        const topSlots = getSlots(topCar);
+        const botSlots = getSlots(botCar);
+
+        const nextTopCratePay = state.topQueue.crates.length > 0 ? state.topQueue.crates[0] : 11;
+        document.getElementById("topQueueTag").textContent = `Waiting: ${state.topQueue.pax} Pax, ${state.topQueue.crates.length} Crates`;
+        document.getElementById("topQueueDetail").textContent = `${state.topQueue.pax} Commuters • ${state.topQueue.crates.length} Crates ($${nextTopCratePay}/ea)`;
+        document.getElementById("topCarDetail").textContent = `${topCar.pax} Pax, ${topCar.crates.length} Crates (${getWeightLbs(topCar).toLocaleString()} lbs)`;
+        document.getElementById("topSlotLbl").textContent = `${topSlots} / 12 Slots`;
+        document.getElementById("topSlotFill").style.width = `${(topSlots / 12) * 100}%`;
+        document.getElementById("btnTopCrate").innerHTML = `+ Freight ($${nextTopCratePay}.00)<small>3 Slots • 2,400 lbs</small>`;
+
+        const nextBotCratePay = state.botQueue.crates.length > 0 ? state.botQueue.crates[0] : 12;
+        document.getElementById("botQueueTag").textContent = `Waiting: ${state.botQueue.pax} Pax, ${state.botQueue.crates.length} Crates`;
+        document.getElementById("botQueueDetail").textContent = `${state.botQueue.pax} Commuters • ${state.botQueue.crates.length} Crates ($${nextBotCratePay}/ea)`;
+        document.getElementById("botCarDetail").textContent = `${botCar.pax} Pax, ${botCar.crates.length} Crates (${getWeightLbs(botCar).toLocaleString()} lbs)`;
+        document.getElementById("botSlotLbl").textContent = `${botSlots} / 12 Slots`;
+        document.getElementById("botSlotFill").style.width = `${(botSlots / 12) * 100}%`;
+        document.getElementById("btnBotCrate").innerHTML = `+ Freight ($${nextBotCratePay}.00)<small>3 Slots • 2,400 lbs</small>`;
+
+        const lockLoad = state.moving || state.pausedForModal;
+        document.getElementById("btnTopPax").disabled = lockLoad || state.topQueue.pax <= 0 || topSlots + 1 > 12;
+        document.getElementById("btnTopCrate").disabled = lockLoad || state.topQueue.crates.length <= 0 || topSlots + 3 > 12;
+        document.getElementById("btnTopClear").disabled = lockLoad || topSlots === 0;
+
+        document.getElementById("btnBotPax").disabled = lockLoad || state.botQueue.pax <= 0 || botSlots + 1 > 12;
+        document.getElementById("btnBotCrate").disabled = lockLoad || state.botQueue.crates.length <= 0 || botSlots + 3 > 12;
+        document.getElementById("btnBotClear").disabled = lockLoad || botSlots === 0;
+
+        // Counterbalance Scale & Projections
+        const proj = getRunProjection();
+        document.getElementById("topLbsLbl").textContent = `Top Car: ${getWeightLbs(topCar).toLocaleString()} lbs`;
+        document.getElementById("botLbsLbl").textContent = `Bottom Car: ${getWeightLbs(botCar).toLocaleString()} lbs`;
+        document.getElementById("estCostTag").textContent = `Est. Coal: ${proj.coalBurn}% • Wear: ${proj.cableWear}%`;
+
+        // Needle position: negative diffLbs = top heavier (left), positive diffLbs = bottom heavier (right)
+        const needlePct = 50 + Math.max(-44, Math.min(44, (proj.diffLbs / 9600) * 44));
+        const needle = document.getElementById("scaleNeedle");
+        needle.style.left = `${needlePct}%`;
+
+        const scaleStatus = document.getElementById("scaleStatus");
+        if (proj.balanced) {
+          scaleStatus.textContent = "BALANCED — Counterweight Assists Climb!";
+          scaleStatus.style.color = "#8ce99a";
+          needle.style.background = "#8ce99a";
+        } else if (proj.diffLbs > 0) {
+          scaleStatus.textContent = "Bottom Heavy — Add Freight to Top Car to Save Coal";
+          scaleStatus.style.color = "#ffd43b";
+          needle.style.background = "#ffd43b";
+        } else {
+          scaleStatus.textContent = "Top Heavy — Add Freight/Pax to Bottom Car";
+          scaleStatus.style.color = "#ffd43b";
+          needle.style.background = "#ffd43b";
+        }
+
+        // Throttle Buttons
+        document.getElementById("btnPaceSteady").classList.toggle("selected", state.pace === "steady");
+        document.getElementById("btnPaceBrisk").classList.toggle("selected", state.pace === "brisk");
+
+        // Primary Dispatch Button
+        const btnDisp = document.getElementById("btnDispatch");
+        if (state.moving) {
+          btnDisp.textContent = "🛑 Apply Emergency Brakes";
+          btnDisp.classList.remove("btn-pine");
+          btnDisp.classList.add("btn-burgundy");
+        } else {
+          btnDisp.textContent = "🔔 Ring Dispatch Bell & Depart";
+          btnDisp.classList.remove("btn-burgundy");
+          btnDisp.classList.add("btn-pine");
+        }
+      }
+
+      // --- WIRE UP CONTROLS ---
+      document.getElementById("btnTopPax").addEventListener("click", () => boardItem("top", "pax"));
+      document.getElementById("btnTopCrate").addEventListener("click", () => boardItem("top", "crate"));
+      document.getElementById("btnTopClear").addEventListener("click", () => clearCar("top"));
+
+      document.getElementById("btnBotPax").addEventListener("click", () => boardItem("bot", "pax"));
+      document.getElementById("btnBotCrate").addEventListener("click", () => boardItem("bot", "crate"));
+      document.getElementById("btnBotClear").addEventListener("click", () => clearCar("bot"));
+
+      document.getElementById("btnPaceSteady").addEventListener("click", () => {
+        state.pace = "steady";
+        Sound.click();
+        updateUI();
+      });
+
+      document.getElementById("btnPaceBrisk").addEventListener("click", () => {
+        state.pace = "brisk";
+        Sound.click();
+        updateUI();
+      });
+
+      document.getElementById("btnDispatch").addEventListener("click", handleDispatchClick);
+
+      document.getElementById("btnMute").addEventListener("click", () => {
+        Sound.muted = !Sound.muted;
+        document.getElementById("btnMute").textContent = Sound.muted ? "🔇 Audio Muted" : "🔊 Bell & Steam";
+      });
+
+      document.getElementById("btnRules").addEventListener("click", () => {
+        document.getElementById("rulesModal").classList.remove("hidden");
+      });
+
+      document.getElementById("btnCloseRules").addEventListener("click", () => {
+        document.getElementById("rulesModal").classList.add("hidden");
+        state.seenRules = true;
+        Sound.init();
+        saveGame();
+      });
+
+      document.getElementById("btnNewCareer").addEventListener("click", () => {
+        localStorage.removeItem(SAVE_KEY);
+        state = JSON.parse(JSON.stringify(defaultState));
+        state.seenRules = true;
+        document.getElementById("rulesModal").classList.add("hidden");
+        setTicker("New 1905 career started! Load the pavilion cars and balance the scale.");
+        updateUI();
+        showToast("New career initialized!");
+      });
+
+      // --- TELEGRAPH DISPATCH SOCIAL SHARE ---
+      function buildTelegraphClipping() {
+        return [
+          `========================================`,
+          `  WESTERN UNION TELEGRAPH • DULUTH, MN  `,
+          `      DULUTH INCLINE RAILWAY (1905)     `,
+          `========================================`,
+          `Rank: ${getRankTitle()}`,
+          `Shift Day: ${state.day} | Runs Completed: ${state.trips}`,
+          `Treasury: $${state.cash.toFixed(2)} (Record: $${state.bestCash.toFixed(2)})`,
+          `Civic Reputation: ${state.rep}%`,
+          `Traffic Hauled: ${state.totalPax} Passengers & ${state.totalTons.toFixed(1)} Tons`,
+          `----------------------------------------`,
+          `Command the historic hillside funicular!`
+        ].join("\n");
+      }
+
+      document.getElementById("btnShare").addEventListener("click", () => {
+        saveGame();
+        document.getElementById("shareClipping").textContent = buildTelegraphClipping();
+        document.getElementById("shareModal").classList.remove("hidden");
+      });
+
+      document.getElementById("btnCloseShare").addEventListener("click", () => {
+        document.getElementById("shareModal").classList.add("hidden");
+      });
+
+      document.getElementById("btnCopyShare").addEventListener("click", () => {
+        const text = buildTelegraphClipping();
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Telegraph dispatch copied to clipboard!");
+        } catch (e) {
+          showToast("Select the clipping above to copy!");
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById("btnNativeShare").addEventListener("click", async () => {
+        const text = buildTelegraphClipping();
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "Duluth Incline Railway Dispatch", text });
+          } catch (e) {}
+        } else {
+          document.getElementById("btnCopyShare").click();
+        }
+      });
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+
+      // --- MAIN ANIMATION LOOP ---
+      function loop(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.1, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        stepSim(dt);
+        renderScene(dt);
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener("load", () => {
+        loadSave();
+        if (state.seenRules) {
+          document.getElementById("rulesModal").classList.add("hidden");
+        }
+        initWeatherParticles();
+        resizeCanvas();
+        updateUI();
+        requestAnimationFrame(loop);
+      });
+    })();
+  </script>
+</body>
+</html>
